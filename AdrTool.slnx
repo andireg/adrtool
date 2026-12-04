@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="src/AdrTool.Cmd/AdrTool.Cmd.csproj" />
+  <Project Path="src/AdrTool.Core/AdrTool.Core.csproj" />
+  <Project Path="tests/AdrTool.Tests/AdrTool.Tests.csproj" />
+</Solution>

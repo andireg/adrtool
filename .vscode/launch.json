@@ -5,7 +5,7 @@
             "name": "C#: AdrTool.Cmd Debug",
             "type": "dotnet",
             "request": "launch",
-            "projectPath": "${workspaceFolder}/AdrTool.Cmd/AdrTool.Cmd.csproj"
+            "projectPath": "${workspaceFolder}/src/AdrTool.Cmd/AdrTool.Cmd.csproj"
         }
     ]
 }
