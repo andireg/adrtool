@@ -8,11 +8,11 @@ namespace AdrTool.Cmd.Commands
         {
             Description = "Manages youd architecure decision records";
 
-            AddCommand(new InitCommand());
-            AddCommand(new ConfigCommand());
-            AddCommand(new AddCommand());
-            AddCommand(new ReindexCommand());
-            AddCommand(new TemplateCommand());
+            Add(new InitCommand());
+            Add(new ConfigCommand());
+            Add(new AddCommand());
+            Add(new ReindexCommand());
+            Add(new TemplateCommand());
         }
     }
 }

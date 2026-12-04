@@ -4,15 +4,25 @@ namespace AdrTool.Cmd.Commands;
 
 internal class ConfigCommand : CommandBase
 {
-    private readonly Argument<string> keyArgument = new (null, description: "Key of the config");
-    private readonly Argument<string?> valueArgument = new (null, description: "Value of the config");
+    private readonly Argument<string> keyArgument = new("key")
+    {
+        Description = "Key of the config",
+    };
+    private readonly Argument<string?> valueArgument = new("value")
+    {
+        Description = "Value of the config",
+        Arity = ArgumentArity.ZeroOrOne,
+    };
 
     public ConfigCommand()
         : base("config", "Set a config")
     {
-        AddArgument(keyArgument);
-        AddArgument(valueArgument);
-        this.SetHandler(Execute, keyArgument, valueArgument, FolderOption);
+        Add(keyArgument);
+        Add(valueArgument);
+        SetAction(parseResult => Execute(
+            parseResult.GetRequiredValue(keyArgument),
+            parseResult.GetValue(valueArgument),
+            parseResult.GetValue(FolderOption)));
     }
 
     private void Execute(string key, string? value, DirectoryInfo? directory)

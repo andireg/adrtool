@@ -7,7 +7,7 @@ internal class InitCommand : CommandBase
     public InitCommand()
         : base("init", "Initialize a directory")
     {
-        this.SetHandler(Execute, FolderOption);
+        SetAction(parseResult => Execute(parseResult.GetValue(FolderOption)));
     }
 
     private void Execute(DirectoryInfo? directory)

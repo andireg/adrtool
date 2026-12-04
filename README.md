@@ -168,7 +168,7 @@ dotnet build
 Run the tests:
 
 ```shell
-dotnet test
+dotnet test --solution AdrTool.slnx
 ```
 
 ## Publishing

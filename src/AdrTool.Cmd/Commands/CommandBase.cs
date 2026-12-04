@@ -10,10 +10,13 @@ namespace AdrTool.Cmd.Commands
         protected CommandBase(string name, string? description)
             : base(name, description)
         {
-            AddOption(FolderOption);
+            Add(FolderOption);
         }
 
-        protected Option<DirectoryInfo?> FolderOption { get; } = new ("--folder", "Root-folder of the architecture decision record.");
+        protected Option<DirectoryInfo?> FolderOption { get; } = new("--folder")
+        {
+            Description = "Root-folder of the architecture decision record.",
+        };
 
         protected static void Process<T>(
             DirectoryInfo? directory,
