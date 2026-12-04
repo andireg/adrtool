@@ -171,6 +171,18 @@ Run the tests:
 dotnet test
 ```
 
+## Publishing
+
+Pushing a version tag such as `v1.2.3` runs the release workflow, which builds, tests, packs, and publishes the tool to NuGet.org using [trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing). No long-lived NuGet API key is stored in GitHub.
+
+Configure trusted publishing in the NuGet.org account that owns the package with:
+
+- Repository owner: `andireg`
+- Repository: `adrtool`
+- Workflow file: `release.yml`
+
+Add a GitHub Actions repository secret named `NUGET_USER` containing the NuGet.org profile name (not the email address) for that account. The first successful publish activates a policy that is pending activation.
+
 ## Project structure
 
 ```text
