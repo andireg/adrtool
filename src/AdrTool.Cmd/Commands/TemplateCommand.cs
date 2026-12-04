@@ -7,10 +7,10 @@ namespace AdrTool.Cmd.Commands
         public TemplateCommand()
             : base("template", "Manages templates")
         {
-            AddCommand(new ListTemplateCommand());
-            AddCommand(new DefaultTemplateCommand());
-            AddCommand(new AddTemplateCommand());
-            AddCommand(new RemoveTemplateCommand());
+            Add(new ListTemplateCommand());
+            Add(new DefaultTemplateCommand());
+            Add(new AddTemplateCommand());
+            Add(new RemoveTemplateCommand());
         }
     }
 }

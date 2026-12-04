@@ -7,7 +7,7 @@ namespace AdrTool.Cmd.Commands
         public ReindexCommand()
             : base("reindex", "Performs a re-index")
         {
-            this.SetHandler(Execute, FolderOption);
+            SetAction(parseResult => Execute(parseResult.GetValue(FolderOption)));
         }
 
         private void Execute(DirectoryInfo? directory)

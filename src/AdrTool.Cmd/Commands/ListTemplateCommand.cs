@@ -7,7 +7,7 @@ namespace AdrTool.Cmd.Commands
         public ListTemplateCommand()
             : base("list", "Lists all templates")
         {
-            this.SetHandler(Execute, FolderOption);
+            SetAction(parseResult => Execute(parseResult.GetValue(FolderOption)));
         }
 
         private void Execute(DirectoryInfo? directory)
